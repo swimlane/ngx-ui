@@ -59,7 +59,7 @@
               [minDate]="leftMinDate"
               [maxDate]="leftMaxDate"
               [(ngModel)]="leftViewDate"
-              (onRangeSelect)="onRangeSelect($event)"
+              (onRangeSelect)="onRangeSelect($event, calendarSideEnum.LEFT)"
             ></ngx-calendar>
           </div>
 
@@ -72,7 +72,7 @@
               [minDate]="rightMinDate"
               [maxDate]="rightMaxDate"
               [(ngModel)]="rightViewDate"
-              (onRangeSelect)="onRangeSelect($event)"
+              (onRangeSelect)="onRangeSelect($event, calendarSideEnum.RIGHT)"
             ></ngx-calendar>
           </div>
         </div>

@@ -2,6 +2,8 @@
 
 ## HEAD (unreleased)
 
+- Fix (`ngx-date-range-picker`): Corrected the logic for selection of date range. Now user's selection on the right calendar will fill the end date and selection on the left calendar will fill start/end date same as now.
+
 ## 53.6.0 (2026-11-10)
 
 - Feature (`ngx-date-range-picker`): Added optional `minDate` and `maxDate` inputs. Calendar days outside the range are disabled, presets that fall outside it are hidden, and typed dates outside it show a validation error.

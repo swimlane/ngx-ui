@@ -18,3 +18,8 @@ export interface TooltipDateItem {
     display: string;
   };
 }
+
+export enum CalendarSide {
+  LEFT = 'left',
+  RIGHT = 'right',
+}

@@ -31,7 +31,7 @@ import {
   ViewEncapsulation,
   ChangeDetectionStrategy
 } from '@angular/core';
-import { DateRangeForm, TooltipDateItem } from './models/date-range.model';
+import { CalendarSide, DateRangeForm, TooltipDateItem } from './models/date-range.model';
 
 import { addMonths, endOfDay, endOfMonth, format, isValid, startOfDay, startOfMonth } from 'date-fns';
 import { DropdownComponent } from '../dropdown/dropdown.component';
@@ -113,6 +113,7 @@ export class DateRangePickerComponent implements OnInit, OnChanges {
   timeValueStart: Record<string, { key: string; clip: string; display: string }> = {};
   timeValueEnd: Record<string, { key: string; clip: string; display: string }> = {};
   availablePresets: DateRangePickerComponent['presets'] = [];
+  calendarSideEnum = CalendarSide;
 
   get isApplyDisabled(): boolean {
     if (this.validationError) return true;
@@ -193,19 +194,18 @@ export class DateRangePickerComponent implements OnInit, OnChanges {
     }
   }
 
-  onRangeSelect(range: { startDate: Date; endDate: Date }) {
+  onRangeSelect(range: { startDate: Date; endDate: Date }, calenderSide: CalendarSide) {
     // Start is normalized to 00:00:00, capped at minDate when the first allowed day is picked
     const startDate = startOfDay(range.startDate);
     const cappedStartDate = this.isBeforeMinDate(startDate) ? this.minDate : startDate;
 
     // If both dates already exist & user clicks again → reset to new start
-    if (this.form.startDate && this.form.endDate) {
+    if (this.form.startDate && this.form.endDate && calenderSide === CalendarSide.LEFT) {
       this.form.startDate = cappedStartDate;
       this.form.endDate = null;
-    } else if (!this.form.startDate || cappedStartDate < this.form.startDate) {
+    } else if ((!this.form.startDate || cappedStartDate < this.form.startDate) && calenderSide === CalendarSide.LEFT) {
       // If startDate is not yet set, or clicked date is before current startDate
       this.form.startDate = cappedStartDate;
-      this.form.endDate = null;
     } else {
       // Normalize end date to 23:59:59.999 so the full selected day is included,
       // capped at maxDate when the last allowed day is picked
