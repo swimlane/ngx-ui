@@ -21,5 +21,5 @@ export interface TooltipDateItem {
 
 export enum CalendarSide {
   LEFT = 'left',
-  RIGHT = 'right',
+  RIGHT = 'right'
 }
