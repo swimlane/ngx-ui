@@ -112,7 +112,7 @@ describe('DateRangePickerComponent', () => {
     const invalidStart = new Date('2025-07-20');
     const invalidEnd = new Date('2025-07-15'); // earlier than start
 
-    component.onRangeSelect({ startDate: invalidStart, endDate: invalidEnd });
+    component.onRangeSelect({ startDate: invalidStart, endDate: invalidEnd }, 'left');
 
     const expectedStart = startOfDay(invalidStart);
     expect(component.form.startDate).toEqual(expectedStart);
@@ -174,7 +174,7 @@ describe('DateRangePickerComponent', () => {
     const third = new Date('2024-01-10');
     component.form.startDate = first;
     component.form.endDate = second;
-    component.onRangeSelect({ startDate: third, endDate: third });
+    component.onRangeSelect({ startDate: third, endDate: third }, 'left');
     expect(component.form.startDate).toEqual(startOfDay(third));
     expect(component.form.endDate).toBeNull();
   });
@@ -184,12 +184,12 @@ describe('DateRangePickerComponent', () => {
     const endDate = new Date('2024-03-10T09:15:00');
 
     // First click sets start
-    component.onRangeSelect({ startDate, endDate: startDate });
+    component.onRangeSelect({ startDate, endDate: startDate }, 'left');
     expect(component.form.startDate).toEqual(startOfDay(startDate));
     expect(component.form.endDate).toBeNull();
 
     // Second click sets end
-    component.onRangeSelect({ startDate: endDate, endDate });
+    component.onRangeSelect({ startDate: endDate, endDate }, 'right');
     expect(component.form.endDate).toEqual(endOfDay(endDate));
   });
 
@@ -296,8 +296,8 @@ describe('DateRangePickerComponent', () => {
   it('should cap the selected end date at maxDate', () => {
     const maxDate = new Date(2024, 2, 5, 10, 0, 0);
     component.maxDate = maxDate;
-    component.onRangeSelect({ startDate: new Date(2024, 2, 1), endDate: new Date(2024, 2, 1) });
-    component.onRangeSelect({ startDate: new Date(2024, 2, 5), endDate: new Date(2024, 2, 5) });
+    component.onRangeSelect({ startDate: new Date(2024, 2, 1), endDate: new Date(2024, 2, 1) }, 'left');
+    component.onRangeSelect({ startDate: new Date(2024, 2, 5), endDate: new Date(2024, 2, 5) }, 'right');
     expect(component.form.endDate).toEqual(maxDate);
     expect(component.validationError).toBeNull();
   });
@@ -332,7 +332,7 @@ describe('DateRangePickerComponent', () => {
   it('should cap the selected start date at minDate', () => {
     const minDate = new Date(2024, 2, 5, 10, 0, 0);
     component.minDate = minDate;
-    component.onRangeSelect({ startDate: new Date(2024, 2, 5), endDate: new Date(2024, 2, 5) });
+    component.onRangeSelect({ startDate: new Date(2024, 2, 5), endDate: new Date(2024, 2, 5) }, 'left');
     expect(component.form.startDate).toEqual(minDate);
     expect(component.validationError).toBeNull();
   });
@@ -340,8 +340,8 @@ describe('DateRangePickerComponent', () => {
   it('should complete a single-day range on the minDate day', () => {
     const minDate = new Date(2024, 2, 5, 10, 0, 0);
     component.minDate = minDate;
-    component.onRangeSelect({ startDate: new Date(2024, 2, 5), endDate: new Date(2024, 2, 5) });
-    component.onRangeSelect({ startDate: new Date(2024, 2, 5), endDate: new Date(2024, 2, 5) });
+    component.onRangeSelect({ startDate: new Date(2024, 2, 5), endDate: new Date(2024, 2, 5) }, 'left');
+    component.onRangeSelect({ startDate: new Date(2024, 2, 5), endDate: new Date(2024, 2, 5) }, 'right');
     expect(component.form.startDate).toEqual(minDate);
     expect(component.form.endDate).toEqual(endOfDay(new Date(2024, 2, 5)));
   });
