@@ -2,6 +2,8 @@
 
 ## HEAD (unreleased)
 
+## 53.6.1 (2026-12-02)
+
 - Fix (`ngx-date-range-picker`): Corrected the logic for selection of date range. Now user's selection on the right calendar will fill the end date and selection on the left calendar will fill start/end date same as now.
 
 ## 53.6.0 (2026-11-10)
