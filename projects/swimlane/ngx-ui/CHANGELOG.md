@@ -2,6 +2,8 @@
 
 ## HEAD (unreleased)
 
+- Fix (`HotkeysService`): `deregister()` and `clear()` now remove the `document` keyboard listeners that `add()` attached for each hotkey. Before, every add and deregister cycle left three listeners on `document`, so keystrokes got slower over time. `deregister()` also no longer skips a component's second hotkey on the same combo.
+
 ## 53.6.1 (2026-12-02)
 
 - Fix (`ngx-date-range-picker`): Corrected the logic for selection of date range. Now user's selection on the right calendar will fill the end date and selection on the left calendar will fill start/end date same as now.
